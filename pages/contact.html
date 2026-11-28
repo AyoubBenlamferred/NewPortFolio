@@ -113,46 +113,114 @@
   border-bottom: 1px solid var(--primary); /* CHANGE avec thème */
 }
 
-/* 3. Formulaire */
+/* 3. Formulaire - CORRECTION POUR LE TEXTE BLANC */
 #contact-form input,
-#contact-form textarea {
-  border: 1px solid var(--primary); /* CHANGE avec thème */
+#contact-form textarea,
+.file-upload-group input[type="file"] {
+  border: 1px solid var(--primary);
   background: rgba(0, 0, 0, 0.3);
-  color: var(--text-light); /* CHANGE avec thème */
+  color: #ffffff !important; /* FORCE LE BLANC PUR */
+}
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+  color: #a0c7d9 !important; /* Le texte "Votre nom..." reste un peu plus discret */
 }
 
 [data-theme="light"] #contact-form input,
-[data-theme="light"] #contact-form textarea {
+[data-theme="light"] #contact-form textarea,
+[data-theme="light"] .file-upload-group input[type="file"] {
   background: rgba(0, 0, 0, 0.05);
+  color: #000000 !important; /* FORCE LE NOIR EN MODE CLAIR */
+}
+
+[data-theme="light"] #contact-form input::placeholder,
+[data-theme="light"] #contact-form textarea::placeholder {
+  color: #666666 !important;
 }
 
 #contact-form input:focus,
 #contact-form textarea:focus {
-  border-color: var(--primary-dark); /* CHANGE avec thème */
+  border-color: var(--primary-dark);
 }
 
 #contact-form button {
-  background: var(--primary); /* CHANGE avec thème */
-  color: #001a2a; /* Texte foncé fixe pour contraste */
+  background: var(--primary);
+  color: #001a2a;
 }
 
 #contact-form button:hover {
-  background: var(--primary-dark); /* CHANGE avec thème */
+  background: var(--primary-dark);
+}
+
+/* Le texte d'aide RGPD */
+#contact-form .rgpd-notice {
+  color: #ffffff !important; 
+  margin-bottom: 1rem;
+}
+
+[data-theme="light"] #contact-form .rgpd-notice {
+  color: #000000 !important;
+}
+
+/* ===== NOUVEAU : STYLE POUR LE CHAMP FICHIER ===== */
+.file-upload-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.file-upload-group label {
+  font-size: 0.95rem;
+  color: var(--primary) !important;
+  font-weight: 500;
+}
+
+.file-upload-group input[type="file"] {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px dashed var(--primary);
+  padding: 10px;
+  border-radius: 6px;
+  color: #ffffff !important;
+  cursor: pointer;
+  width: 100%;
+}
+
+[data-theme="light"] .file-upload-group input[type="file"] {
+  background: rgba(0, 0, 0, 0.05);
+  color: #000000 !important;
+}
+
+.file-upload-group input[type="file"]::file-selector-button {
+  background: var(--primary);
+  color: #001a2a;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 15px;
+  transition: background 0.3s;
+}
+
+.file-upload-group input[type="file"]::file-selector-button:hover {
+  background: var(--primary-dark);
 }
 
 /* ===== FOOTER - TOUJOURS EN THÈME SOMBRE ===== */
 footer {
   text-align: center;
   padding: 1rem 0;
-  background-color: #001f3f !important; /* Force le thème sombre */
+  background-color: #001f3f !important;
   border-top: 2px solid #00ffff !important;
   color: #a0c7d9 !important;
   margin-top: 2rem;
 }
 
-/* EMPÊCHE LE THÈME CLAIR DE MODIFIER LE FOOTER */
 [data-theme="light"] footer {
-  /* Aucune modification - reste en thème sombre */
   background-color: #001f3f !important;
   border-top: 2px solid #00ffff !important;
   color: #a0c7d9 !important;
@@ -173,8 +241,8 @@ footer {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: var(--primary); /* CHANGE avec thème */
-  color: var(--bg-dark); /* CHANGE avec thème */
+  background: var(--primary);
+  color: var(--bg-dark);
   border: none;
   cursor: pointer;
   display: flex;
@@ -199,19 +267,18 @@ footer {
 }
 
 .theme-toggle {
-  background: var(--bg-dark); /* CHANGE avec thème */
-  color: var(--primary); /* CHANGE avec thème */
-  border: 2px solid var(--primary); /* CHANGE avec thème */
+  background: var(--bg-dark);
+  color: var(--primary);
+  border: 2px solid var(--primary);
 }
 
-/* Thème clair pour boutons */
 [data-theme="light"] .control-btn:not(.theme-toggle) {
   background: var(--primary);
   color: var(--bg-dark);
   box-shadow: 0 4px 12px rgba(0, 136, 204, 0.3);
 }
 
-/* Responsive - Garde tes valeurs existantes */
+/* Responsive */
 @media (max-width: 768px) {
   .page-controls {
     bottom: 10px;
@@ -292,15 +359,19 @@ footer {
           <input type="text" name="from_name" id="from_name" placeholder="Votre nom et prénom" required />
           <input type="email" name="from_email" id="from_email" placeholder="Votre email" required />
           <textarea name="message" id="message" rows="5" placeholder="Votre message" required></textarea>
+          
+          <!-- NOUVEAU : Champ de pièce jointe -->
+          <div class="file-upload-group">
+            <label for="file_upload"><i class="fas fa-paperclip"></i> Joindre un fichier (Optionnel) :</label>
+            <input type="file" name="attachment" id="file_upload" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" />
+          </div>
+
           <p class="rgpd-notice">Vos données resteront confidentielles.</p>
           <button type="submit">Envoyer</button>
         </form>
       </section>
     </section>
   </main>
-
-
-
 
 <!-- Contrôles de page -->
   <div class="page-controls">
@@ -313,9 +384,6 @@ footer {
       <span class="sr-only">Retour en haut</span>
     </button>
   </div>
-
-
-
 
   <!-- Pied de page -->
   <footer>
@@ -331,6 +399,7 @@ footer {
     function animateName() {
       const fullName = "Ayoub Benlamferred";
       const nameElement = document.getElementById('animated-name');
+      if (!nameElement) return;
       let i = 0;
       function typeWriter() {
         if (i < fullName.length) {
@@ -346,11 +415,13 @@ footer {
     function setupMenu() {
       const toggleBtn = document.querySelector('.nav-toggle');
       const navMenu = document.getElementById('nav-menu');
-      toggleBtn.addEventListener('click', () => {
-        const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-        navMenu.classList.toggle('active');
-        toggleBtn.setAttribute('aria-expanded', !isExpanded);
-      });
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener('click', () => {
+          const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          navMenu.classList.toggle('active');
+          toggleBtn.setAttribute('aria-expanded', !isExpanded);
+        });
+      }
     }
 
     // Initialisation au DOM prêt
@@ -359,7 +430,8 @@ footer {
       setupMenu();
 
       // Initialisation année
-      document.getElementById('year').textContent = new Date().getFullYear();
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       // EmailJS form submission setup
       if (typeof emailjs === "undefined") {
@@ -368,29 +440,31 @@ footer {
       }
       emailjs.init("r-jyS_levPlEb4d4a");
 
+      // Envoi via sendForm pour gérer les pièces jointes
       document.getElementById("contactForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        const name = this.from_name.value.trim();
-        const email = this.from_email.value.trim();
-        const message = this.message.value.trim();
+        
+        const form = this;
+        const name = form.from_name.value.trim();
+        const email = form.from_email.value.trim();
+        const message = form.message.value.trim();
+
         if (!name || !email || !message) return alert("Tous les champs sont requis.");
+        
         const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!regex.test(email)) return alert("Adresse email invalide.");
-        const params = { from_name: name, from_email: email, message };
-        emailjs.send("service_og9nukm", "template_u9f3i4d", params)
+
+        emailjs.sendForm("service_og9nukm", "template_u9f3i4d", this)
           .then(() => {
             alert("✅ Merci pour votre message, " + name + " !");
-            this.reset();
+            form.reset();
           })
           .catch(error => {
-            console.error("Erreur:", error);
-            alert("Erreur lors de l’envoi.");
+            console.error("Erreur détaillée :", error);
+            alert("Erreur lors de l’envoi. Vérifiez que la pièce jointe ne dépasse pas 2 Mo.");
           });
       });
     });
-
-
-    
   </script>
 </body>
 </html>
