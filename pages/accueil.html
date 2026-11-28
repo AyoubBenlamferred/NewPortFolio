@@ -483,9 +483,7 @@
   <nav>
     <div class="nav-brand" id="animated-name"></div>
 
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
-      <i class="fas fa-bars"></i>
-    </button>
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
     <ul id="nav-menu">
       <li class="active"><a href="accueil.html" data-i18n="nav_accueil">Accueil</a></li>
       <li><a href="profil.html" data-i18n="nav_profil">Profil</a></li>
@@ -632,16 +630,7 @@
     // =========================
     // MENU BURGER
     // =========================
-    function setupMenu() {
-      const toggleBtn = document.querySelector('.nav-toggle');
-      const navMenu = document.getElementById('nav-menu');
-      if (!toggleBtn || !navMenu) return;
-      toggleBtn.addEventListener('click', () => {
-        const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-        navMenu.classList.toggle('active');
-        toggleBtn.setAttribute('aria-expanded', !isExpanded);
-      });
-    }
+    function setupMenu() { /* menu géré par ../js/script.js */ }
 
     // =========================
     // ANIMATION AU DÉFILEMENT

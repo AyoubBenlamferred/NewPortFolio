@@ -1139,7 +1139,7 @@
 
   <nav aria-label="Navigation principale">
     <div class="nav-brand" id="animated-name"></div>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
     <ul id="nav-menu">
       <li><a href="accueil.html">Accueil</a></li>
       <li><a href="profil.html">Profil</a></li>
@@ -1437,15 +1437,7 @@
 
       animateName();
 
-      const toggleBtn = document.querySelector('.nav-toggle');
-      const navMenu = document.getElementById('nav-menu');
-      if (toggleBtn && navMenu) {
-        toggleBtn.addEventListener('click', () => {
-          const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-          navMenu.classList.toggle('active');
-          toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
-        });
-      }
+
 
       document.querySelectorAll('.section-card').forEach(card => {
         card.addEventListener('mouseenter', function() { this.style.transform = 'translateY(-8px)'; });

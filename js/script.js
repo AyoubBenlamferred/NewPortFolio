@@ -211,18 +211,8 @@ document.addEventListener('DOMContentLoaded', function() {
     animate();
   }
 
-  // --- MENU HAMBURGER ---
-  const navToggle = document.querySelector('.nav-toggle');
-  const navMenu = document.querySelector('nav ul');
-
-  if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
-      navToggle.classList.toggle('active');
-      navToggle.setAttribute('aria-expanded', navToggle.classList.contains('active'));
-      document.body.classList.toggle('menu-open', navMenu.classList.contains('active'));
-    });
-  }
+  // --- MENU HAMBURGER (mobile) ---
+  initNavigation();
 
   // --- ANIMATION SCROLL ---
   function checkSections() {
@@ -256,6 +246,77 @@ document.addEventListener('DOMContentLoaded', function() {
   initNeonCursor();
 
 });
+
+
+// ============================================
+// NAVIGATION MOBILE (menu burger)
+// Ce fichier est le SEUL à gérer le menu : ne pas rajouter
+// d'écouteur sur .nav-toggle dans les pages (sinon le menu
+// s'ouvre puis se referme aussitôt).
+// ============================================
+
+function initNavigation() {
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('nav-menu') || document.querySelector('nav ul');
+  if (!toggle || !menu || toggle.dataset.navReady) return;
+  toggle.dataset.navReady = 'true';
+
+  const desktop = window.matchMedia('(min-width: 1280px)');
+
+  function isOpen() {
+    return menu.classList.contains('active');
+  }
+
+  function setOpen(open) {
+    menu.classList.toggle('active', open);
+    toggle.classList.toggle('active', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.body.classList.toggle('menu-open', open);
+  }
+
+  // Page courante signalée aux lecteurs d'écran
+  const current = menu.querySelector('li.active a');
+  if (current) current.setAttribute('aria-current', 'page');
+
+  // Ouvrir / fermer avec le bouton
+  toggle.addEventListener('click', event => {
+    event.stopPropagation();
+    setOpen(!isOpen());
+  });
+
+  // Fermer quand on choisit un lien
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', event => {
+      setOpen(false);
+      // Lien de la page où l'on est déjà : pas de rechargement, on remonte en haut
+      if (link.parentElement.classList.contains('active')) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Fermer en touchant à côté du menu
+  document.addEventListener('click', event => {
+    if (isOpen() && !menu.contains(event.target) && !toggle.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  // Fermer avec la touche Échap
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Repasser en grand écran : on referme proprement
+  const onBreakpoint = event => { if (event.matches) setOpen(false); };
+  if (desktop.addEventListener) desktop.addEventListener('change', onBreakpoint);
+  else if (desktop.addListener) desktop.addListener(onBreakpoint);
+}
 
 
 // ============================================

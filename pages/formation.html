@@ -383,9 +383,7 @@
   <nav>
     <div class="nav-brand" id="animated-name"></div>
 
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
-      <i class="fas fa-bars"></i>
-    </button>
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
 
     <ul id="nav-menu">
       <li><a href="accueil.html">Accueil</a></li>
@@ -550,32 +548,9 @@
     }
     setTimeout(typeWriter, 200);
 
-    // Menu burger
-    const toggle = document.querySelector('.nav-toggle');
-    const menu = document.getElementById('nav-menu');
-    if (toggle && menu) {
-      toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        menu.classList.toggle('active');
-        toggle.setAttribute('aria-expanded', !expanded);
-      });
-    }
 
-    // Fermer le menu mobile quand on clique sur un lien
-    const navLinks = document.querySelectorAll('#nav-menu a');
-    navLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
-        // Empêcher le rechargement pour le lien actif
-        if (link.parentElement.classList.contains('active')) {
-          e.preventDefault();
-        }
-        
-        if (window.innerWidth <= 768) {
-          menu.classList.remove('active');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
+
+
 
     // Année actuelle
     document.getElementById('year').textContent = new Date().getFullYear();

@@ -350,7 +350,7 @@
   <!-- NAV -->
   <nav>
     <div class="nav-brand" id="animated-name">Ayoub Benlamferred</div>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
     <ul id="nav-menu">
       <li><a href="accueil.html">Accueil</a></li>
       <li class="active"><a href="profil.html">Profil</a></li>
@@ -446,13 +446,7 @@
       const yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      const toggleBtn = document.querySelector(".nav-toggle");
-      const navMenu = document.getElementById("nav-menu");
-      if (toggleBtn && navMenu) {
-        toggleBtn.addEventListener("click", () => {
-          navMenu.classList.toggle("active");
-        });
-      }
+
     });
   </script>
 

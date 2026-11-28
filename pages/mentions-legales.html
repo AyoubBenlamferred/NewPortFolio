@@ -477,12 +477,12 @@
 
       .timeline-item {
         flex-direction: row !important;
-        margin-left: 60px;
+        margin-left: 84px;
       }
 
       .timeline-icon {
         position: absolute;
-        left: -90px;
+        left: 0;
         margin: 0;
       }
 
@@ -533,12 +533,16 @@
     }
 
     @media (max-width: 480px) {
+      .timeline::before {
+        left: 25px;
+      }
+
       .timeline-item {
-        margin-left: 40px;
+        margin-left: 70px;
       }
 
       .timeline-icon {
-        left: -70px;
+        left: 0;
         width: 50px;
         height: 50px;
       }
@@ -566,7 +570,7 @@
 <body>
   <nav>
     <div class="nav-brand" id="animated-name"></div>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
     <ul id="nav-menu">
       <li><a href="accueil.html">Accueil</a></li>
       <li><a href="profil.html">Profil</a></li>
@@ -783,16 +787,7 @@
         currentDateEl.textContent = today.toLocaleDateString("fr-FR");
       }
 
-      const toggleBtn = document.querySelector(".nav-toggle");
-      const navMenu = document.getElementById("nav-menu");
 
-      if (toggleBtn && navMenu) {
-        toggleBtn.addEventListener("click", () => {
-          const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
-          navMenu.classList.toggle("active");
-          toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
-        });
-      }
     });
   </script>
 </body>
