@@ -304,6 +304,22 @@ footer {
     font-size: 1rem;
   }
 }
+
+/* ===== Message d'envoi (remplace la fenêtre alert qui bloquait la page) ===== */
+#contact-form .form-status {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+#contact-form .form-status[hidden] { display: none; }
+#contact-form .form-status.ok  { color: #34d399 !important; border-color: #34d399; background: rgba(52, 211, 153, 0.12); }
+#contact-form .form-status.err { color: #fb7185 !important; border-color: #fb7185; background: rgba(251, 113, 133, 0.12); }
+[data-theme="light"] #contact-form .form-status.ok  { color: #047857 !important; }
+[data-theme="light"] #contact-form .form-status.err { color: #be123c !important; }
 </style>
 
   <!-- Nouveau style (en dernier pour primer sur les styles de la page) -->
@@ -359,15 +375,10 @@ footer {
           <input type="text" name="from_name" id="from_name" placeholder="Votre nom et prénom" required />
           <input type="email" name="from_email" id="from_email" placeholder="Votre email" required />
           <textarea name="message" id="message" rows="5" placeholder="Votre message" required></textarea>
-          
-          <!-- NOUVEAU : Champ de pièce jointe -->
-          <div class="file-upload-group">
-            <label for="file_upload"><i class="fas fa-paperclip"></i> Joindre un fichier (Optionnel) :</label>
-            <input type="file" name="attachment" id="file_upload" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" />
-          </div>
 
           <p class="rgpd-notice">Vos données resteront confidentielles.</p>
           <button type="submit">Envoyer</button>
+          <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
         </form>
       </section>
     </section>
@@ -423,35 +434,62 @@ footer {
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // EmailJS form submission setup
-      if (typeof emailjs === "undefined") {
-        alert("Erreur : EmailJS non chargé.");
-        return;
+      // Message affiché dans la page (ne bloque pas, disparaît tout seul)
+      const statusEl = document.getElementById("form-status");
+      let statusTimer;
+      function showStatus(type, text) {
+        statusEl.className = "form-status " + type;
+        statusEl.textContent = text;
+        statusEl.hidden = false;
+        clearTimeout(statusTimer);
+        // succès : 5 s ; erreur : 10 s (le temps de lire le code)
+        statusTimer = setTimeout(() => { statusEl.hidden = true; }, type === "ok" ? 5000 : 10000);
       }
-      emailjs.init("r-jyS_levPlEb4d4a");
 
-      // Envoi via sendForm pour gérer les pièces jointes
-      document.getElementById("contactForm").addEventListener("submit", function (e) {
+      const formEl = document.getElementById("contactForm");
+      const ready = typeof emailjs !== "undefined";
+      if (ready) emailjs.init("r-jyS_levPlEb4d4a");
+
+      // Envoi du message (texte seul, sans pièce jointe)
+      formEl.addEventListener("submit", function (e) {
         e.preventDefault();
-        
+
+        if (!ready) return showStatus("err", "Le service d’envoi n’a pas pu se charger. Vérifiez votre connexion ou écrivez-moi à abenlamferred99@gmail.com");
+
         const form = this;
         const name = form.from_name.value.trim();
         const email = form.from_email.value.trim();
         const message = form.message.value.trim();
 
-        if (!name || !email || !message) return alert("Tous les champs sont requis.");
-        
-        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!regex.test(email)) return alert("Adresse email invalide.");
+        if (!name || !email || !message) return showStatus("err", "Tous les champs sont requis.");
 
-        emailjs.sendForm("service_og9nukm", "template_u9f3i4d", this)
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!regex.test(email)) return showStatus("err", "Adresse email invalide.");
+
+        const sendBtn = form.querySelector('button[type="submit"]');
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Envoi en cours…";
+
+        emailjs.send("service_og9nukm", "template_u9f3i4d", {
+          from_name: name,
+          from_email: email,
+          reply_to: email,
+          message: message
+        })
           .then(() => {
-            alert("✅ Merci pour votre message, " + name + " !");
+            showStatus("ok", "✅ Merci pour votre message, " + name + " ! Je vous répondrai rapidement.");
             form.reset();
           })
           .catch(error => {
             console.error("Erreur détaillée :", error);
-            alert("Erreur lors de l’envoi. Vérifiez que la pièce jointe ne dépasse pas 2 Mo.");
+            const code = error && error.status ? " (code " + error.status + ")" : "";
+            const detail = error && error.text ? "\n" + error.text : "";
+            showStatus("err", "Le message n’a pas pu être envoyé" + code + "." + detail +
+              "\nVous pouvez aussi m’écrire à abenlamferred99@gmail.com");
+          })
+          .finally(() => {
+            sendBtn.disabled = false;
+            sendBtn.textContent = "Envoyer";
           });
       });
     });
