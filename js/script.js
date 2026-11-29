@@ -6,209 +6,76 @@ document.addEventListener('DOMContentLoaded', function() {
 
   document.title = "Ayoub Benlamferred — Portfolio";
 
-  // --- CANVAS RÉSEAU ---
+  // --- FOND RÉSEAU ANIMÉ (plein écran, réagit à la souris) ---
   const canvas = document.getElementById('networkCanvas');
 
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    let nodes = [];
-    let explosions = [];
-    let width, height;
-    let resizeTimeout;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 0, H = 0, nodes = [], mx = -999, my = -999;
 
-    function initCanvas() {
-      width = window.innerWidth;
-      height = window.innerWidth <= 480 ? 120 : 180;
-
-      canvas.width = width;
-      canvas.height = height;
-      canvas.style.width = width + 'px';
-      canvas.style.height = height + 'px';
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-
-      nodes = Array.from({ length: 60 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 1.2,
-        vy: (Math.random() - 0.5) * 1.2,
-        radius: 1 + Math.random() * 1.5,
-      }));
-    }
-
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        initCanvas();
-        explosions.forEach(exp => {
-          exp.x = Math.min(exp.x, width);
-          exp.y = Math.min(exp.y, height);
-        });
-      }, 200);
-    });
-
-    class Particle {
-      constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.radius = 2 + Math.random() * 3;
-        this.vx = (Math.random() - 0.5) * 6;
-        this.vy = (Math.random() - 0.5) * 6;
-        this.alpha = 1;
-        this.life = 40 + Math.random() * 40;
-        this.color = `hsla(${180 + Math.random() * 30}, 100%, 70%, ${this.alpha})`;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.alpha -= 1 / this.life;
-        this.radius *= 0.97;
-        this.color = `hsla(${180 + Math.random() * 30}, 100%, 70%, ${this.alpha})`;
-      }
-
-      draw() {
-        if (this.alpha <= 0) return;
-        ctx.save();
-        ctx.globalAlpha = this.alpha;
-        ctx.shadowColor = '#00ffff';
-        ctx.shadowBlur = 15 * (this.alpha * 2);
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+    function resize() {
+      const widthChanged = window.innerWidth !== W;
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (widthChanged || !nodes.length) {
+        const n = Math.round(Math.min(85, (W * H) / 15000));
+        nodes = Array.from({ length: n }, () => ({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 1.2, k: Math.random() < 0.18
+        }));
       }
     }
 
-    class Ring {
-      constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.radius = 0;
-        this.maxRadius = 60 + Math.random() * 40;
-        this.lineWidth = 2;
-        this.alpha = 1;
-        this.growthSpeed = 3 + Math.random() * 3;
+    function draw() {
+      const light = document.documentElement.getAttribute('data-theme') === 'light';
+      const c1 = light ? '8,110,140' : '34,211,238';
+      const c2 = light ? '99,52,214' : '139,92,246';
+      const D = 135;
+      ctx.clearRect(0, 0, W, H);
+      for (const p of nodes) {
+        if (!reduce) { p.x += p.vx; p.y += p.vy; }
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        const dx = p.x - mx, dy = p.y - my, dm = Math.hypot(dx, dy);
+        if (dm < 140 && dm > 0) { p.x += (dx / dm) * 1.6; p.y += (dy / dm) * 1.6; }
       }
-
-      update() {
-        this.radius += this.growthSpeed;
-        this.alpha -= 0.015;
-        this.lineWidth = Math.max(0.5, this.lineWidth * 0.98);
-      }
-
-      draw() {
-        if (this.alpha <= 0) return;
-        ctx.save();
-        ctx.globalAlpha = this.alpha * 0.7;
-        ctx.strokeStyle = '#00ffff';
-        ctx.shadowColor = '#00ffff';
-        ctx.shadowBlur = 25 * this.alpha;
-        ctx.lineWidth = this.lineWidth;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
-    canvas.addEventListener('click', e => {
-      const rect = canvas.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
-
-      let closestNode = nodes.reduce((closest, node) => {
-        const d = Math.hypot(node.x - mouseX, node.y - mouseY);
-        return d < 25 && d < (closest.d || Infinity) ? { node, d } : closest;
-      }, {}).node;
-
-      if (closestNode) {
-        explosions.push({
-          x: closestNode.x,
-          y: closestNode.y,
-          rings: [new Ring(closestNode.x, closestNode.y)],
-          particles: Array.from({ length: 30 }, () => new Particle(closestNode.x, closestNode.y)),
-          createdAt: Date.now()
-        });
-      }
-    });
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const gradient = ctx.createRadialGradient(
-        width / 2, height / 2, 0,
-        width / 2, height / 2, Math.max(width, height) / 2
-      );
-
-      gradient.addColorStop(0, '#001a2a');
-      gradient.addColorStop(1, '#000913');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, width, height);
-
-      nodes.forEach(n => {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-      });
-
       for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 150) {
-            const alpha = 1 - dist / 150;
-            ctx.strokeStyle = `hsla(180, 100%, 70%, ${alpha * 0.3})`;
-            ctx.lineWidth = 0.8;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.stroke();
+          const q = nodes[j], d = Math.hypot(a.x - q.x, a.y - q.y);
+          if (d < D) {
+            ctx.strokeStyle = `rgba(${c1},${(1 - d / D) * (light ? 0.6 : 0.45)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
-      }
-
-      nodes.forEach(n => {
-        ctx.save();
-        ctx.shadowColor = '#00ffff';
-        ctx.shadowBlur = 15;
-        ctx.fillStyle = '#00ffff';
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      explosions.forEach(exp => {
-        if (Date.now() - exp.createdAt > exp.rings.length * 200 && exp.rings.length < 3) {
-          exp.rings.push(new Ring(exp.x, exp.y));
+        const dm = Math.hypot(a.x - mx, a.y - my);
+        if (dm < 170) {
+          ctx.strokeStyle = `rgba(${c2},${(1 - dm / 170) * 0.8})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke();
         }
-
-        exp.rings.forEach(r => {
-          r.update();
-          r.draw();
-        });
-
-        exp.particles.forEach(p => {
-          p.update();
-          p.draw();
-        });
-
-        exp.particles = exp.particles.filter(p => p.alpha > 0.05);
-      });
-
-      explosions = explosions.filter(exp =>
-        exp.particles.length > 0 || exp.rings.some(r => r.alpha > 0)
-      );
-
-      requestAnimationFrame(animate);
+        ctx.fillStyle = `rgb(${a.k ? c2 : c1})`;
+        ctx.shadowColor = `rgb(${a.k ? c2 : c1})`;
+        ctx.shadowBlur = light ? 4 : (a.k ? 14 : 8);
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.k ? a.r + 1.4 : a.r + (light ? 0.5 : 0), 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      if (!reduce && !document.hidden) requestAnimationFrame(draw);
     }
 
-    initCanvas();
-    animate();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    ['pointerleave', 'pointerup', 'pointercancel'].forEach(ev =>
+      window.addEventListener(ev, () => { mx = my = -999; }));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
+    resize();
+    draw();
   }
 
   // --- MENU HAMBURGER (mobile) ---
@@ -324,16 +191,12 @@ function initNavigation() {
 // ============================================
 
 function applySavedTheme() {
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+  // Sombre par défaut sur toutes les pages ; le clair n'est gardé que si
+  // le visiteur l'a choisi lui-même avec le bouton de thème.
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
 
-  let theme = 'dark';
-
-  if (savedTheme) {
-    theme = savedTheme;
-  } else if (!prefersDarkScheme.matches) {
-    theme = 'light';
-  }
+  const theme = savedTheme === 'light' ? 'light' : 'dark';
 
   document.documentElement.setAttribute('data-theme', theme);
   updateThemeIcon(theme);
@@ -445,8 +308,9 @@ function initNeonCursor() {
     innerX += (mouseX - innerX) * innerSpeed;
     innerY += (mouseY - innerY) * innerSpeed;
 
-    cursorOuter.style.transform = `translate(${outerX}px, ${outerY}px)`;
-    cursorInner.style.transform = `translate(${innerX}px, ${innerY}px)`;
+    // translate(-50%, -50%) : centre le rond et le point exactement sur la souris
+    cursorOuter.style.transform = `translate(${outerX}px, ${outerY}px) translate(-50%, -50%)`;
+    cursorInner.style.transform = `translate(${innerX}px, ${innerY}px) translate(-50%, -50%)`;
 
     requestAnimationFrame(updateCursor);
   }

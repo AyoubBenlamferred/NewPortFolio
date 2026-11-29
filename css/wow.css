@@ -1,0 +1,234 @@
+/* ==========================================================
+   NOUVEAU STYLE — "infrastructure réseau"
+   Chargé en dernier dans chaque page : il remplace les
+   couleurs et surfaces sans toucher au contenu.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --w-bg: #060b16;
+  --w-card: rgba(10, 18, 36, 0.62);
+  --w-line: rgba(255, 255, 255, 0.12);
+  --w-tx: #e6edf7;
+  --w-mut: #a3b5cf;
+  --w-c: #22d3ee;
+  --w-v: #8b5cf6;
+  --w-grad: linear-gradient(100deg, #22d3ee, #8b5cf6);
+  /* variables déjà utilisées par les pages : on les recolore d'un coup */
+  --primary: #22d3ee;
+  --primary-dark: #8b5cf6;
+  --primary-light: rgba(34, 211, 238, 0.1);
+  --bg-dark: #0a1224;
+  --text-light: #a3b5cf;
+  --text-lighter: #e6edf7;
+}
+[data-theme="light"] {
+  --w-bg: #f3f7fd;
+  --w-card: rgba(255, 255, 255, 0.55);
+  --w-line: rgba(10, 60, 120, 0.16);
+  --w-tx: #0b1b33;
+  --w-mut: #455a78;
+  --w-c: #0e8aa8;
+  --w-v: #6d3fe0;
+  --w-grad: linear-gradient(100deg, #0e8aa8, #6d3fe0);
+  --primary: #0e8aa8;
+  --primary-dark: #6d3fe0;
+  --primary-light: rgba(14, 138, 168, 0.1);
+  --bg-dark: #f3f7fd;
+  --text-light: #455a78;
+  --text-lighter: #0b1b33;
+}
+
+/* ---------- Fond : le réseau animé passe derrière tout ---------- */
+html { background: var(--w-bg) !important; }
+[data-theme="light"] html, html[data-theme="light"] {
+  background: radial-gradient(ellipse at 20% 0%, #d6f0fa 0%, #f3f7fd 55%, #ece8fb 100%) fixed !important;
+}
+html body,
+html[data-theme="light"] body,
+html[data-theme="dark"] body {
+  background: transparent !important;
+  color: var(--w-tx);
+  font-family: 'Space Grotesk', system-ui, sans-serif !important;
+  padding-top: 56px;
+}
+#networkCanvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  display: block !important;
+}
+::selection { background: rgba(34, 211, 238, 0.35); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--w-bg); }
+::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.55); border-radius: 8px; }
+
+/* ---------- Navigation en verre ---------- */
+nav {
+  background: rgba(6, 11, 22, 0.72) !important;
+  border-bottom: 1px solid var(--w-line) !important;
+  box-shadow: none !important;
+}
+[data-theme="light"] nav { background: rgba(243, 247, 253, 0.82) !important; }
+nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+nav a, .nav-toggle, .project-tab, .control-btn, button { touch-action: manipulation; }
+.project-tab { cursor: pointer; }
+.nav-brand {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-weight: 600;
+  background: var(--w-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+.nav-toggle { --bar: var(--w-c); border-color: var(--w-line); }
+nav ul li a:hover,
+nav ul li.active a { color: var(--w-c) !important; }
+nav ul li a::after { background: var(--w-grad) !important; }
+
+/* ---------- Titres ---------- */
+h1, section h2 {
+  background: var(--w-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  text-shadow: none !important;
+  letter-spacing: -0.02em;
+}
+h3, h4 { color: var(--w-c) !important; letter-spacing: -0.01em; }
+html p, html li { color: var(--w-mut) !important; }
+html strong, html b { color: var(--w-tx); }
+
+/* ---------- Cartes en verre ---------- */
+section,
+.section-card, .bts-card, .cert-card, .info-card, .contact-card,
+.veille-intro-card, .pdf-card, .stat-item, .skill-category,
+.timeline-content, .doc-item, .module-item, .skill-item, .benefit,
+.contact-info, .map-container, #contact-form {
+  background: var(--w-card) !important;
+  border: 1px solid var(--w-line) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.section-card:hover, .bts-card:hover, .cert-card:hover, .info-card:hover,
+.contact-card:hover, .pdf-card:hover, .stat-item:hover, .skill-category:hover,
+.timeline-content:hover, .doc-item:hover, .skill-item:hover, .benefit:hover {
+  border-color: var(--w-c) !important;
+  box-shadow: 0 20px 50px -28px var(--w-c) !important;
+}
+.stat-number, .stat-value {
+  background: var(--w-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+.timeline-dot, .timeline-icon { box-shadow: 0 0 14px var(--w-c) !important; }
+
+/* ---------- Boutons ---------- */
+.doc-link, .cert-buttons a, .btn, .cv-button, .btn-download, .pdf-btn,
+.btn-e6-container a, #contact-form button {
+  background: var(--w-grad) !important;
+  color: #04101c !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  font-weight: 600;
+  box-shadow: none !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+.doc-link *, .cert-buttons a *, .btn *, .cv-button *, .btn-download *, .pdf-btn *,
+.btn-e6-container a *, #contact-form button * { color: #04101c !important; }
+.doc-link:hover, .cert-buttons a:hover, .btn:hover, .cv-button:hover,
+.btn-download:hover, .pdf-btn:hover, .btn-e6-container a:hover, #contact-form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px -10px var(--w-v) !important;
+}
+.control-btn {
+  background: var(--w-grad) !important;
+  color: #04101c !important;
+  border: 0 !important;
+}
+.control-btn.theme-toggle {
+  background: var(--w-card) !important;
+  color: var(--w-c) !important;
+  border: 1px solid var(--w-c) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Badges, tableaux, formulaires ---------- */
+.tech-badge, .status-badge, .score-badge {
+  border-radius: 99px !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+table { border-collapse: separate; border-spacing: 0; }
+th {
+  background: rgba(34, 211, 238, 0.12) !important;
+  color: var(--w-c) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+td, th { border-color: var(--w-line) !important; }
+#contact-form input:focus, #contact-form textarea:focus {
+  border-color: var(--w-v) !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+  outline: 0;
+}
+
+/* ---------- Pied de page ---------- */
+footer {
+  background: var(--w-card) !important;
+  border-top: 1px solid var(--w-line) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html footer, html footer p, html footer * { color: var(--w-mut) !important; }
+
+/* ---------- Menu mobile / tablette ---------- */
+@media (max-width: 1279px) {
+  nav #nav-menu {
+    background: rgba(8, 16, 31, 0.97) !important;
+    border-top-color: var(--w-line) !important;
+    border-bottom: 1px solid var(--w-c) !important;
+  }
+  [data-theme="light"] nav #nav-menu { background: rgba(250, 252, 255, 0.98) !important; }
+  nav #nav-menu li { border-bottom-color: var(--w-line); }
+  nav #nav-menu li.active a {
+    border-left-color: var(--w-c);
+    background: rgba(34, 211, 238, 0.1);
+    color: var(--w-c) !important;
+  }
+  [data-theme="light"] nav #nav-menu li.active a { color: var(--w-c) !important; border-left-color: var(--w-c); }
+}
+
+/* ---------- Curseur néon : ancré en haut à gauche de l'écran ----------
+   Sans top/left, le curseur se calait sur le début du contenu de la page
+   et le padding du haut le décalait de ~56px par rapport à la vraie souris. */
+.cursor-outer,
+.cursor-inner {
+  top: 0 !important;
+  left: 0 !important;
+  margin: 0 !important;
+  will-change: transform;
+}
