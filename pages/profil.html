@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Portfolio de Ayoub Benlamferred, étudiant en BTS SIO">
-  <title>Ayoub Benlamferred - Profil</title>
+  <title>Ayoub Benlamferred - Portfolio BTS SIO SISR</title>
 
   <!-- CSS principal -->
   <link rel="stylesheet" href="../css/style.css?v=3" />
@@ -86,7 +86,7 @@
     
     /* Section profil */
     #profil {
-      max-width: 1000px;
+      max-width: 960px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
@@ -340,7 +340,154 @@
       from, to { opacity: 1; }
       50% { opacity: 0; }
     }
-  </style>
+  
+/* ===== Blocs de présentation (titre, citation, parcours, passions, objectifs) ===== */
+#hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 1rem;
+      background: linear-gradient(135deg, rgba(0, 26, 42, 0.9) 0%, rgba(0, 40, 70, 0.9) 100%);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 1rem;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+#hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #00ffff, transparent);
+    }
+#hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: bold;
+    }
+#hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      color: var(--text-light);
+    }
+.hero-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin: 0.5rem 0;
+      animation: pulse 2s infinite;
+    }
+@keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+#timeline ul {
+      list-style: none;
+      padding-left: 0;
+    }
+#timeline li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 1.2rem;
+      color: var(--text-light);
+    }
+#timeline li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+    }
+#timeline li::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 1.5rem;
+      width: 2px;
+      height: calc(100% + 0.5rem);
+      background: rgba(0, 255, 255, 0.3);
+    }
+#timeline li:last-child::after {
+      display: none;
+    }
+#citation blockquote {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--text-light);
+      text-align: center;
+      padding: 1.5rem;
+      border-left: 3px solid var(--primary);
+      background: var(--primary-light);
+      border-radius: 10px;
+      margin: 0;
+    }
+#interets ul {
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+#interets li {
+      background: var(--bg-card);
+      padding: 1rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--primary);
+      color: var(--text-light);
+      transition: all 0.3s ease;
+    }
+#interets li:hover {
+      background: rgba(0, 40, 70, 0.8);
+      transform: translateX(5px);
+    }
+#objectifs p {
+      color: var(--text-light);
+      line-height: 1.7;
+      padding: 1rem;
+      background: var(--primary-light);
+      border-radius: 10px;
+      border-left: 3px solid var(--primary);
+    }
+#objectifs strong {
+      color: var(--primary);
+    }
+[data-theme="light"] #hero {
+      background: linear-gradient(135deg, rgba(240, 248, 255, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
+      border: 1px solid rgba(0, 136, 204, 0.2);
+    }
+[data-theme="light"] .hero-badge {
+      background: rgba(0, 136, 204, 0.1);
+      border: 1px solid #0088cc;
+      color: #0088cc;
+    }
+[data-theme="light"] #interets li {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-light);
+    }
+@media (max-width: 768px) {
+  #profil { margin: 2rem 1rem; }
+  #hero h2 { font-size: 2rem; }
+  #interets ul { grid-template-columns: 1fr; }
+}
+</style>
 
   
   <!-- Nouveau style (en dernier pour primer sur les styles de la page) -->
@@ -354,7 +501,6 @@
     <div class="nav-brand" id="animated-name">Ayoub Benlamferred</div>
     <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
     <ul id="nav-menu">
-      <li><a href="accueil.html">Accueil</a></li>
       <li class="active"><a href="profil.html">Profil</a></li>
       <li><a href="bts-sio.html">BTS SIO</a></li>
       <li><a href="formation.html">Formation</a></li>
@@ -370,40 +516,81 @@
   <canvas id="networkCanvas"></canvas>
 
   <main>
-    <section id="profil">
-      <h2>Mon Profil</h2>
+    <!-- Présentation -->
+    <section id="hero" class="visible">
+      <h2>Je suis Ayoub Benlamferred</h2>
+      <p>Étudiant &amp; passionné de nouvelles technologies</p>
+      <div class="hero-badge">Étudiant BTS SIO SISR</div>
+    </section>
 
+    <!-- Profil -->
+    <section id="profil" class="visible">
+      <h2>Mon Profil</h2>
       <div class="presentation">
         <img src="../images/img.jpg" alt="Photo de Ayoub Benlamferred">
         <p><strong>Je m'appelle Ayoub Benlamferred</strong>, étudiant en <strong>BTS SIO option SISR</strong>, passionné par
           l'administration systèmes et réseaux.</p>
+        <p>Bienvenue sur mon portfolio : découvrez mon parcours, mes compétences et les projets réalisés dans le cadre de mon BTS Services Informatiques aux Organisations.</p>
         <a href="../doc/CV Alternance.pdf" target="_blank" class="cv-button">
           <i class="fas fa-download"></i> Télécharger mon CV
         </a>
       </div>
-
       <div class="section-block">
         <h3 class="section-title"><i class="fas fa-cogs"></i> Compétences techniques</h3>
-       <div class="skills">
-  <span class="skill-tag">Windows Server</span>
-  <span class="skill-tag">Linux : commandes de base</span>
-  <span class="skill-tag">Réseaux TCP/IP</span>
-  
-</div>
-
+        <div class="skills">
+          <span class="skill-tag">Windows Server</span>
+          <span class="skill-tag">Linux : commandes de base</span>
+          <span class="skill-tag">Réseaux TCP/IP</span>
+          <span class="skill-tag">pfSense</span>
+          <span class="skill-tag">Virtualisation (VMware)</span>
+        </div>
       </div>
-
       <div class="two-columns">
         <div class="section-block">
           <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Diplôme en cours </h3>
           <p>BTS SIO option SISR (2024–2027)</p>
         </div>
-
         <div class="section-block">
           <h3 class="section-title"><i class="fas fa-star"></i> Qualités</h3>
           <p>Rigoureux, autonome, motivé, esprit d’équipe</p>
         </div>
       </div>
+    </section>
+
+    <!-- Citation -->
+    <section id="citation" class="visible">
+      <blockquote>
+        "L'apprentissage ne s'arrête jamais, et chaque projet est une opportunité d'évoluer. La technologie est un langage universel qui connecte les idées aux solutions."
+      </blockquote>
+    </section>
+
+    <!-- Parcours -->
+    <section id="timeline" class="visible">
+      <h2><i class="fas fa-briefcase"></i> Mon parcours scolaire BTS</h2>
+      <ul>
+        <li><strong>2024-2027</strong> - BTS SIO option SISR</li>
+        <li><strong>2025-2026</strong> - Stage de 6 semaines - Projet infrastructure réseau</li>
+        <li><strong>2024-2025</strong> - Stage de 6 semaines - Administration réseau &amp; support PME</li>
+      </ul>
+    </section>
+
+    <!-- Centres d'intérêt -->
+    <section id="interets" class="visible">
+      <h2><i class="fas fa-heart"></i> Mes passions &amp; centres d'intérêt</h2>
+      <ul>
+        <li>Cybersécurité et protection des données</li>
+        <li>Réseaux et infrastructure informatique</li>
+        <li>Virtualisation &amp; machines virtuelles</li>
+      </ul>
+    </section>
+
+    <!-- Objectifs -->
+    <section id="objectifs" class="visible">
+      <h2><i class="fas fa-bullseye"></i> Mes objectifs professionnels</h2>
+      <p style="color: #a0c7d9; line-height: 1.6;">
+        À moyen terme : devenir <strong>administrateur systèmes et réseaux</strong> avec une spécialisation en cybersécurité et cloud computing.<br><br>
+        À long terme : évoluer vers un poste d'<strong>architecte réseau</strong> ou <strong>expert en sécurité informatique</strong>.
+      </p>
     </section>
   </main>
 <!-- BOUTONS DE CONTRÔLE DE PAGE -->

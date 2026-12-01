@@ -9,8 +9,8 @@
   --w-bg: #060b16;
   --w-card: rgba(10, 18, 36, 0.62);
   --w-line: rgba(255, 255, 255, 0.12);
-  --w-tx: #e6edf7;
-  --w-mut: #a3b5cf;
+  --w-tx: #ffffff;
+  --w-mut: #ffffff;
   --w-c: #22d3ee;
   --w-v: #8b5cf6;
   --w-grad: linear-gradient(100deg, #22d3ee, #8b5cf6);
@@ -19,15 +19,15 @@
   --primary-dark: #8b5cf6;
   --primary-light: rgba(34, 211, 238, 0.1);
   --bg-dark: #0a1224;
-  --text-light: #a3b5cf;
-  --text-lighter: #e6edf7;
+  --text-light: #ffffff;
+  --text-lighter: #ffffff;
 }
 [data-theme="light"] {
   --w-bg: #f3f7fd;
   --w-card: rgba(255, 255, 255, 0.55);
   --w-line: rgba(10, 60, 120, 0.16);
-  --w-tx: #0b1b33;
-  --w-mut: #455a78;
+  --w-tx: #000000;
+  --w-mut: #000000;
   --w-c: #0e8aa8;
   --w-v: #6d3fe0;
   --w-grad: linear-gradient(100deg, #0e8aa8, #6d3fe0);
@@ -35,8 +35,8 @@
   --primary-dark: #6d3fe0;
   --primary-light: rgba(14, 138, 168, 0.1);
   --bg-dark: #f3f7fd;
-  --text-light: #455a78;
-  --text-lighter: #0b1b33;
+  --text-light: #000000;
+  --text-lighter: #000000;
 }
 
 /* ---------- Fond : le réseau animé passe derrière tout ---------- */
@@ -116,7 +116,10 @@ h1, section h2 {
   letter-spacing: -0.02em;
 }
 h3, h4 { color: var(--w-c) !important; letter-spacing: -0.01em; }
-html p, html li { color: var(--w-mut) !important; }
+html p, html li, html td, html dd, html dt, html label, html small, html blockquote,
+html figcaption, html summary, html address {
+  color: var(--w-tx) !important;
+}
 html strong, html b { color: var(--w-tx); }
 
 /* ---------- Cartes en verre ---------- */
@@ -204,9 +207,19 @@ footer {
   backdrop-filter: blur(10px);
 }
 html footer, html footer p, html footer * { color: var(--w-mut) !important; }
+/* Mode clair : le pied de page devient clair lui aussi (il restait bleu foncé avec du texte noir) */
+html[data-theme="light"] footer {
+  background: var(--w-card) !important;
+  border-top: 1px solid var(--w-line) !important;
+}
+html[data-theme="light"] footer,
+html[data-theme="light"] footer p,
+html[data-theme="light"] footer * {
+  color: var(--w-tx) !important;
+}
 
 /* ---------- Menu mobile / tablette ---------- */
-@media (max-width: 1279px) {
+@media (max-width: 1399px) {
   nav #nav-menu {
     background: rgba(8, 16, 31, 0.97) !important;
     border-top-color: var(--w-line) !important;
@@ -231,4 +244,44 @@ html footer, html footer p, html footer * { color: var(--w-mut) !important; }
   left: 0 !important;
   margin: 0 !important;
   will-change: transform;
+}
+
+/* ---------- Onglets du menu : même dégradé que ton nom ---------- */
+/* Ordinateur : un seul dégradé continu sur toute la ligne de liens */
+@media (min-width: 1400px) {
+  nav ul {
+    background: var(--w-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  nav ul li a {
+    -webkit-text-fill-color: transparent;
+  }
+  nav ul li a:hover {
+    -webkit-text-fill-color: var(--w-tx);
+  }
+}
+
+/* Téléphone / tablette : chaque lien reçoit le dégradé (le fond coloré de la
+   page active passe par une ombre intérieure pour ne pas cacher le texte) */
+@media (max-width: 1399px) {
+  nav #nav-menu li a {
+    background: linear-gradient(100deg, var(--w-c), var(--w-v)) 1.25rem 0 / 280px 100% no-repeat !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent;
+  }
+  nav #nav-menu li.active a {
+    box-shadow: inset 0 0 0 100vmax rgba(34, 211, 238, 0.1);
+  }
+  [data-theme="light"] nav #nav-menu li.active a {
+    box-shadow: inset 0 0 0 100vmax rgba(14, 138, 168, 0.1);
+  }
+}
+
+/* Barre compacte sur ordinateur : 10 onglets + ton nom tiennent sur une seule ligne */
+@media (min-width: 1400px) {
+  .nav-brand { font-size: 1.3rem !important; }
+  nav ul { gap: 0.9rem; }
+  nav ul li a { font-size: 0.95rem; white-space: nowrap; }
 }

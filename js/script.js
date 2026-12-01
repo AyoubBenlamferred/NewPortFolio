@@ -128,7 +128,7 @@ function initNavigation() {
   if (!toggle || !menu || toggle.dataset.navReady) return;
   toggle.dataset.navReady = 'true';
 
-  const desktop = window.matchMedia('(min-width: 1280px)');
+  const desktop = window.matchMedia('(min-width: 1400px)');
 
   function isOpen() {
     return menu.classList.contains('active');

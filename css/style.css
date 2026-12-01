@@ -156,7 +156,7 @@ nav a:focus-visible {
 }
 
 /* Écran large : on garde tout le nom visible et les 10 liens sur une ligne */
-@media (min-width: 1280px) {
+@media (min-width: 1400px) {
   .nav-brand { flex-shrink: 0; }
   nav ul { gap: 1.1rem; }
 }
@@ -456,7 +456,7 @@ footer {
    on utilise "nav #nav-menu" + !important pour que ce bloc
    reste la seule référence.
    ============================================ */
-@media (max-width: 1279px) {
+@media (max-width: 1399px) {
 
   nav {
     position: fixed;
@@ -891,6 +891,3 @@ h1, h2, h3, h4, h5, h6,
   color: #cc0000 !important;
   border: 1px solid rgba(200, 0, 0, 0.3) !important;
 }
-
-
-
